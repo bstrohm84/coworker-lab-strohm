@@ -1,0 +1,36 @@
+.glossary input {
+  width: min(100%, 400px);
+}
+
+.glossary label,
+.glossary dt {
+  display: block;
+  font-weight: bold;
+}
+
+.glossary nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.glossary dd {
+  margin: 0 0 24px;
+}
+
+.glossary dd a {
+  display: inline-block;
+  margin-right: 12px;
+}
+
+.glossary .glossary-letter {
+  margin: 32px 0 12px;
+  color: var(--agave-deep);
+  font: bold 32px Georgia, serif;
+}
+
+.glossary dt:target {
+  outline: 2px solid var(--amber);
+  scroll-margin-top: 100px;
+}
