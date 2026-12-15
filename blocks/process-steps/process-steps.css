@@ -1,0 +1,17 @@
+.process-steps progress {
+  width: 100%;
+  accent-color: var(--agave-deep);
+}
+
+.process-steps .process-steps-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.process-steps .process-steps-standard {
+  border-left: 3px solid var(--amber);
+  padding-left: 16px;
+}

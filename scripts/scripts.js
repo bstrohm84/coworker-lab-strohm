@@ -11,6 +11,9 @@ import {
   loadCSS,
   buildBlock,
 } from './aem.js';
+import { decorateSectionMetadata, decorateWalkingSections } from './sections.js';
+import { getMotion, initMotion } from './motion.js';
+import initAgeGate from './age-gate.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
   const innerTT = window.trustedTypes.createPolicy('tt-inner', {
@@ -35,18 +38,6 @@ if (window.trustedTypes && window.trustedTypes.createPolicy) {
     createScriptURL: (input) => input,
     createScript: (input) => input,
   });
-}
-
-/**
- * load fonts.css and set a session storage flag
- */
-async function loadFonts() {
-  await loadCSS(`${window.hlx.codeBasePath}/styles/fonts.css`);
-  try {
-    if (!window.location.hostname.includes('localhost')) sessionStorage.setItem('fonts-loaded', 'true');
-  } catch (e) {
-    // do nothing
-  }
 }
 
 /**
@@ -150,8 +141,10 @@ function decorateButtons(main) {
 export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
+  decorateSectionMetadata(main);
   decorateSections(main);
   decorateBlocks(main);
+  decorateWalkingSections(main);
   decorateButtons(main);
 }
 
@@ -160,6 +153,8 @@ export function decorateMain(main) {
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
+  initMotion();
+  initAgeGate();
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
@@ -168,15 +163,6 @@ async function loadEager(doc) {
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }
-
-  try {
-    /* if desktop (proxy for fast connection) or fonts already loaded, load fonts.css */
-    if (window.innerWidth >= 900 || sessionStorage.getItem('fonts-loaded')) {
-      loadFonts();
-    }
-  } catch (e) {
-    // do nothing
-  }
 }
 
 /**
@@ -184,7 +170,7 @@ async function loadEager(doc) {
  * @param {Element} doc The container element
  */
 async function loadLazy(doc) {
-  loadHeader(doc.querySelector('body > header'));
+  const headerLoaded = loadHeader(doc.querySelector('body > header'));
 
   const main = doc.querySelector('main');
   await loadSections(main);
@@ -196,7 +182,17 @@ async function loadLazy(doc) {
   loadFooter(doc.querySelector('body > footer'));
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
-  loadFonts();
+  await headerLoaded;
+  const { default: initParallax } = await import('./parallax.js');
+  initParallax(main);
+  const startField = () => import('./field.js')
+    .then(({ initField }) => initField({ reducedMotion: !getMotion() }))
+    .catch(() => {
+      // eslint-disable-next-line no-console
+      console.warn('Field background unavailable; using the static backdrop.');
+    });
+  if ('requestIdleCallback' in window) window.requestIdleCallback(startField, { timeout: 1500 });
+  else window.setTimeout(startField, 0);
 }
 
 /**
@@ -205,6 +201,10 @@ async function loadLazy(doc) {
  */
 function loadDelayed() {
   import('./consent-check.js');
+  import('./structured-data.js').then(({ default: initialize }) => initialize());
+  import('./dev-tools.js').then(({ default: initialize }) => initialize());
+  import('./references.js').then(({ observeReferences }) => observeReferences(document.querySelector('main')))
+    .catch(() => undefined);
   // load anything that can be postponed to the latest here
 }
 

@@ -1,0 +1,37 @@
+.timeline .timeline-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(340px, 88%);
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  list-style: none;
+  padding: 8px 4px 20px;
+}
+
+.timeline li {
+  padding: 20px;
+  border: 1px solid var(--agave);
+  border-radius: 6px;
+  scroll-snap-align: start;
+}
+
+.timeline .timeline-year {
+  color: var(--agave-deep);
+  font: bold 28px Georgia, serif;
+}
+
+.timeline .timeline-status {
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.timeline .timeline-controls {
+  display: flex;
+  justify-content: space-between;
+}
+
+.timeline label {
+  margin-right: 12px;
+}

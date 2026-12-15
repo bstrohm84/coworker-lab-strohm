@@ -1,0 +1,29 @@
+.table .table-scroll {
+  overflow: auto;
+  max-width: 100%;
+}
+
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.table caption {
+  text-align: left;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.table th,
+.table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--agave);
+  text-align: left;
+  vertical-align: top;
+  min-width: 120px;
+}
+
+.table th {
+  background: rgb(95 138 151 / 15%);
+}

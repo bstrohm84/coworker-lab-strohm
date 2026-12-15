@@ -1,0 +1,10 @@
+.callout-disputed {
+  border-left: 4px solid var(--rust);
+  padding-left: 20px;
+}
+
+.callout-disputed .callout-disputed-status {
+  font-weight: bold;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rust);
+}

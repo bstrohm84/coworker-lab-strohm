@@ -1,0 +1,20 @@
+.article-nav nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 24px;
+  border-top: 1px solid var(--agave);
+  padding-top: 24px;
+}
+
+.article-nav a {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--agave);
+  border-radius: 6px;
+}
+
+.article-nav span {
+  font-size: 13px;
+  color: var(--ink-soft);
+}

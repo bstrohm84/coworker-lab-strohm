@@ -1,0 +1,22 @@
+.corrections-cta form:not([hidden]) {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.corrections-cta input,
+.corrections-cta textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--agave-deep);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.corrections-cta label {
+  font-weight: bold;
+}
