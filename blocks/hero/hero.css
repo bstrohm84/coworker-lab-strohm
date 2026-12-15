@@ -1,19 +1,13 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
-  padding: 0;
-}
-
 .hero {
   position: relative;
-  padding: 40px 24px;
+  padding: 32px 0;
   min-height: 300px;
 }
 
 .hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
+  max-width: 1000px;
+  margin: 16px 0;
+  color: inherit;
 }
 
 .hero picture {
@@ -30,8 +24,32 @@
   height: 100%;
 }
 
-@media (width >= 900px) {
-  .hero {
-    padding: 40px 32px;
-  }
+.hero .hero-kicker {
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.hero .hero-dek {
+  max-width: 58ch;
+  font-size: 22px;
+}
+
+.hero .hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.hero .hero-chips li {
+  border: 1px solid currentcolor;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+.hero .hero-cue {
+  margin-top: 40px;
+  font-size: 13px;
 }
