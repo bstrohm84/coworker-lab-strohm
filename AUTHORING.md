@@ -4,6 +4,34 @@ The review stack includes the field, walking layouts, editorial blocks, citation
 search, directories, map, quiz and launch controls. Code does not create or publish
 DA documents. Do not publish the sample demos or fixtures as site content.
 
+## Immersive Articles And Navigation
+
+History, production, additive-free, traditions, regions, tasting, educator and
+methodology articles automatically become immersive reading walks. Their H1
+opens the story; top-level H2 headings create alternating chapter stops. A leading
+photo becomes hero media. Existing heading IDs, body copy, citations and blocks
+are preserved. Explicit Walk/Depth metadata or authored walking styles take
+precedence over automatic chapter splitting.
+
+Articles include a sticky breadcrumb/reading bar, chapter picker, desktop chapter
+rail, map/search links and an All pages dialog. The header and dialog both use
+the authored `/nav` fragment: The story, Craft, Additive-free, Explore, Learn and
+Sources, currently 27 links. Keep nested lists in DA; the header code decorates
+them as desktop dropdowns or a mobile accordion drawer. Publish `/nav` when its
+content changes. No hardcoded duplicate of the menu is required.
+
+The exact four-column production table with headings `Step`, `What happens`,
+`What the NOM says`, `Source` becomes Process Steps. Other tables stay tables;
+code does not infer regulatory meaning from unrelated layouts. Map, directory,
+glossary, timeline, search and bibliography tools keep their compact layouts.
+
+Run `npm run test:articles` against localhost, or set `ARTICLE_BASE_URL` to a
+branch/live origin. It checks three representative articles at 375, 768, 1100
+and 1280px, all menu groups/links, chapter jumps, page-index filtering/Escape,
+production-step keyboard interaction, overflow and scoped WCAG A/AA checks.
+The unchanged authored footer is excluded from that scoped accessibility gate:
+its current correction-fragment markup contains an invalid direct list child.
+
 ## Section Metadata
 
 Separate sections with a horizontal rule. Add this two-column table at the end

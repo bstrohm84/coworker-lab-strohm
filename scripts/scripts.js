@@ -15,6 +15,7 @@ import { decorateSectionMetadata, decorateWalkingSections } from './sections.js'
 import { getMotion, initMotion } from './motion.js';
 import initAgeGate from './age-gate.js';
 import buildQuizAutoBlock from './quiz.js';
+import { decorateArticleSections, initArticleNavigation } from './articles.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
   const innerTT = window.trustedTypes.createPolicy('tt-inner', {
@@ -144,6 +145,7 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSectionMetadata(main);
+  decorateArticleSections(main);
   decorateSections(main);
   decorateBlocks(main);
   decorateWalkingSections(main);
@@ -162,6 +164,7 @@ async function loadEager(doc) {
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
+    if (main.dataset.articleLayout) await loadCSS(`${window.hlx.codeBasePath}/styles/articles.css`);
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }
@@ -185,6 +188,7 @@ async function loadLazy(doc) {
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   await headerLoaded;
+  initArticleNavigation(main);
   const { default: initParallax } = await import('./parallax.js');
   initParallax(main);
   const startField = () => import('./field.js')
