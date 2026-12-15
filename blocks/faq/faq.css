@@ -1,0 +1,13 @@
+.faq details {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--agave);
+}
+
+.faq summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.faq details p {
+  margin-bottom: 0;
+}
