@@ -14,6 +14,7 @@ import {
 import { decorateSectionMetadata, decorateWalkingSections } from './sections.js';
 import { getMotion, initMotion } from './motion.js';
 import initAgeGate from './age-gate.js';
+import buildQuizAutoBlock from './quiz.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
   const innerTT = window.trustedTypes.createPolicy('tt-inner', {
@@ -88,6 +89,7 @@ function buildAutoBlocks(main) {
       });
     }
     buildWidgetAutoBlocks(main);
+    buildQuizAutoBlock(main);
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);

@@ -6,6 +6,7 @@ import glossary from '../blocks/glossary/glossary.js';
 import sources from '../blocks/source-list/source-list.js';
 import { renderTimeline } from '../blocks/timeline/timeline.js';
 import { normalizeQuestion, renderQuiz } from '../blocks/quiz/quiz.js';
+import buildQuizAutoBlock from '../scripts/quiz.js';
 
 function setup(data) {
   const dom = new JSDOM('<main><div class="block"></div></main>', { url: 'https://example.com' });
@@ -72,5 +73,44 @@ test('quiz accepts sheet letters and authored indices with one scored response',
   assert.match(block.textContent, /Correct/);
   block.querySelector('button').click();
   assert.match(block.textContent, /1 of 1 correct/);
+  dom.window.close();
+});
+
+test('educator quiz becomes a sheet-backed block without exposing the answer key', async () => {
+  const { dom, block } = setup([]);
+  dom.reconfigure({ url: 'https://example.com/tequila/learn/educator-kit' });
+  const main = document.querySelector('main');
+  [
+    ['h2', 'quiz', 'Quiz'], ['ol', '', 'Old questions'],
+    ['h2', 'answer-key', 'Answer key'], ['ol', '', 'Old answers'],
+    ['h2', 'keep-exploring', 'Keep exploring'],
+  ].forEach(([tag, id, text]) => {
+    const node = document.createElement(tag);
+    node.id = id;
+    node.textContent = text;
+    block.append(node);
+  });
+  buildQuizAutoBlock(main);
+  buildQuizAutoBlock(main);
+  assert.equal(main.querySelectorAll('.quiz').length, 1);
+  assert.equal(main.querySelector('.quiz').textContent, '/data/quiz.json');
+  assert.equal(main.querySelector('#answer-key'), null);
+  assert.ok(main.querySelector('#keep-exploring'));
+  await renderQuiz(main.querySelector('.quiz'), '', [
+    { question: 'First?', options: ['Correct', 'Wrong one', 'Wrong two', 'Wrong three'], answer: 0 },
+    { question: 'Second?', options: ['Wrong one', 'Correct', 'Wrong two', 'Wrong three'], answer: 1 },
+  ]);
+  assert.equal(main.querySelectorAll('fieldset').length, 1);
+  assert.equal(main.querySelectorAll('input[type="radio"]').length, 4);
+  assert.equal(main.textContent.includes('Second?'), false);
+  main.querySelector('input').click();
+  main.querySelector('.quiz button').click();
+  assert.match(main.querySelector('legend').textContent, /Second/);
+  assert.equal(main.textContent.includes('First?'), false);
+  main.querySelectorAll('input')[0].click();
+  main.querySelector('.quiz button').click();
+  assert.match(main.querySelector('.quiz').textContent, /1 of 2 correct/);
+  main.querySelector('.quiz button').click();
+  assert.match(main.querySelector('.quiz').textContent, /Question 1 of 2/);
   dom.window.close();
 });
