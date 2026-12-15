@@ -1,7 +1,9 @@
+import { slug } from './data.js';
+
 export function buildSearchIndex(data) {
   const result = [];
   (data.distilleries || []).forEach((row) => {
-    const url = `/tequila/explore/map?nom=${encodeURIComponent(row.nom)}`;
+    const url = `/tequila/distilleries?nom=${encodeURIComponent(row.nom)}`;
     result.push({
       type: 'Distilleries', name: row.name, nom: row.nom, detail: row.municipality, url,
     });
@@ -14,19 +16,16 @@ export function buildSearchIndex(data) {
     name: row.name,
     nom: row.nom,
     detail: 'Brand / NOM association; current status may be unresolved',
-    url: `/tequila/explore/map?nom=${encodeURIComponent(row.nom)}`,
+    url: `/tequila/distilleries?nom=${encodeURIComponent(row.nom)}`,
   }));
   (data.municipalities || []).forEach((row) => result.push({
     type: 'Municipalities',
     name: row.municipality,
     detail: row.state,
-    url: `/tequila/explore/map?q=${encodeURIComponent(row.municipality)}`,
+    url: `/tequila/distilleries?q=${encodeURIComponent(row.municipality)}`,
   }));
   (data.glossary || []).forEach((row) => {
-    const anchor = String(row.term).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '');
+    const anchor = slug(row.term);
     result.push({
       type: 'Glossary',
       name: row.term,

@@ -1,4 +1,4 @@
-import { loadData } from '../../scripts/data.js';
+import { loadData, sourceIds } from '../../scripts/data.js';
 import { dataPath, element, onNear } from '../../scripts/ui.js';
 
 export async function renderTimeline(block, source) {
@@ -17,7 +17,7 @@ export async function renderTimeline(block, source) {
       const card = element('li', { tabindex: 0 }, [element('p', { class: 'timeline-year' }, date || 'Date uncertain'),
         element('h3', {}, event.title), element('p', {}, event.summary || ''),
         element('p', { class: 'timeline-status' }, event.official_or_alt || 'Unclassified'),
-        element('p', {}, event.source_ids || '')]);
+        element('p', {}, sourceIds(event.source_ids).map((id) => `[${id}]`).join(''))]);
       if (event.page_path) card.append(element('a', { href: event.page_path }, 'Read the account'));
       card.addEventListener('keydown', (key) => {
         if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(key.key)) return;

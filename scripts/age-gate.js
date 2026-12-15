@@ -10,7 +10,9 @@ export default function initAgeGate() {
     { class: 'age-notice', 'aria-label': 'Legal drinking age notice' },
     isPreview() ? 'Preview environment. For people of legal drinking age only.' : 'For people of legal drinking age only. Please drink responsibly.',
   );
-  document.body.append(notice);
+  const main = document.querySelector('body > main');
+  if (main) main.before(notice);
+  else document.body.prepend(notice);
   if (isPreview() || !siteConfig.productionAgeGate) return;
   try { if (window.sessionStorage.getItem(storageKey) === 'yes') return; } catch { /* Storage is optional. */ }
   const identifier = `age-gate-${crypto.randomUUID()}`;

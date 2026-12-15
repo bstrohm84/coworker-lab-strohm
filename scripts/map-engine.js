@@ -32,6 +32,8 @@ export default async function createMapEngine(host, select, failure) {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   });
   let errors = 0;
+  const tileTimeout = window.setTimeout(failure, 8000);
+  tiles.once('tileload', () => window.clearTimeout(tileTimeout));
   tiles.on('tileerror', () => { errors += 1; if (errors === 3) failure(); });
   tiles.addTo(map);
   const municipalities = leaflet.layerGroup().addTo(map);
@@ -81,6 +83,6 @@ export default async function createMapEngine(host, select, failure) {
       if (cluster.getLayers().length) map.fitBounds(cluster.getBounds(), boundsOptions);
       if (active) cluster.zoomToShowLayer(active, () => active.openPopup());
     },
-    destroy() { resize.disconnect(); map.remove(); },
+    destroy() { window.clearTimeout(tileTimeout); resize.disconnect(); map.remove(); },
   };
 }

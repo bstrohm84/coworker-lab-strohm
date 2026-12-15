@@ -30,7 +30,8 @@ export async function decorateReferences(root, supplied = {}) {
   const candidates = [];
   while (walker.nextNode()) {
     const node = walker.currentNode;
-    if (!node.parentElement.closest('a, button, script, style, code, textarea, .source-list')
+    const excluded = 'a, button, select, option, input, label, legend, summary, script, style, code, textarea, svg, .source-list';
+    if (!node.parentElement.closest(excluded)
       && citationTokens(node.textContent).length) candidates.push(node);
   }
   const links = [...root.querySelectorAll('a[href*="/tequila/learn/glossary#"]')]

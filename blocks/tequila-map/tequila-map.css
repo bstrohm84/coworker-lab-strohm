@@ -8,7 +8,7 @@
   background: rgb(169 195 200 / 25%);
 }
 
-.tequila-map svg {
+.tequila-map .tequila-map-canvas > svg[role='group'] {
   display: block;
   width: 100%;
   height: 100%;

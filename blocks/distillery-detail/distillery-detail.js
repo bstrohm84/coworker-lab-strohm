@@ -13,7 +13,7 @@ export default async function decorate(block) {
     block.replaceChildren(distilleryContent(distillery, brands), element(
       'p',
       {},
-      element('a', { href: `/tequila/corrections?nom=${nom}` }, 'Suggest a correction'),
+      element('a', { href: `/tequila/sources/methodology?nom=${nom}#corrections` }, 'Suggest a correction'),
     ));
   } catch { message(block); }
 }

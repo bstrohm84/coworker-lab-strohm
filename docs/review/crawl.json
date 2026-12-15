@@ -1,0 +1,314 @@
+{
+  "base": "http://localhost:3000",
+  "results": [
+    {
+      "path": "/tequila",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/history/origins",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/tequila/history/spanish-distillation",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/tequila/history/modern-era",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/tequila/making-tequila/farming-and-harvest",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/making-tequila/from-agave-to-bottle",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/tequila/making-tequila/types-and-aging",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/tequila/traditions",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/tequila/traditions/palenques-and-tahona",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/traditions/agave-spirits-heritage",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/traditions/voices-and-sources",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/additive-free/what-are-additives",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/tequila/additive-free/rise-of-additive-free",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/tequila/additive-free/how-to-read-a-label",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/tequila/regions",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/tequila/regions/los-altos",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/regions/tequila-valley",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/regions/other-regions",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/distilleries",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/tequila/distilleries/1102",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/distilleries/1109",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/distilleries/1110",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/distilleries/1119",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/distilleries/1120",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/distilleries/1122",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/distilleries/1123",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/distilleries/1139",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/distilleries/1368",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/distilleries/1437",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/distilleries/1440",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/distilleries/1449",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/distilleries/1472",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/distilleries/1474",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/distilleries/1492",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/distilleries/1493",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/distilleries/1499",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/distilleries/1579",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/tequila/brands",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/tequila/learn/timeline",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/tequila/learn/glossary",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/tequila/learn/tasting-guide",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/tequila/learn/educator-kit",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/tequila/search",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/tequila/faq",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/tequila/sources",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/tequila/sources/methodology",
+      "status": 404,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "path": "/nav",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/footer",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/fragments/age-gate",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/fragments/responsible-drinking",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/fragments/corrections-cta",
+      "status": 200,
+      "errors": []
+    }
+  ]
+}

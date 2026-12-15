@@ -1,4 +1,4 @@
-import { loadDirectory, sourcePaths } from '../../scripts/directory.js';
+import { loadDirectory, sourcePaths, writeFilters } from '../../scripts/directory.js';
 import { buildSearchIndex, createSearchEngine } from '../../scripts/search.js';
 import { element, onNear } from '../../scripts/ui.js';
 
@@ -57,6 +57,7 @@ export async function renderSearch(block, paths) {
       option.addEventListener('click', (event) => {
         if (!record.nom || !document.querySelector('.tequila-map')) return;
         event.preventDefault();
+        writeFilters({ nom: record.nom });
         window.dispatchEvent(new CustomEvent('tequila-select-nom', { detail: { nom: record.nom } }));
         document.querySelector('.tequila-map').scrollIntoView({ block: 'start' });
         close();
@@ -65,6 +66,7 @@ export async function renderSearch(block, paths) {
       options.push(option);
     });
     list.replaceChildren(...groups.values());
+    options = [...list.querySelectorAll('[role="option"]')];
     list.hidden = !records.length;
     input.setAttribute('aria-expanded', String(Boolean(records.length)));
     setActive(-1);
