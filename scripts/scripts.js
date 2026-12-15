@@ -13,6 +13,7 @@ import {
 } from './aem.js';
 import { decorateSectionMetadata, decorateWalkingSections } from './sections.js';
 import { getMotion, initMotion } from './motion.js';
+import initAgeGate from './age-gate.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
   const innerTT = window.trustedTypes.createPolicy('tt-inner', {
@@ -153,6 +154,7 @@ export function decorateMain(main) {
  */
 async function loadEager(doc) {
   initMotion();
+  initAgeGate();
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
@@ -199,6 +201,8 @@ async function loadLazy(doc) {
  */
 function loadDelayed() {
   import('./consent-check.js');
+  import('./structured-data.js').then(({ default: initialize }) => initialize());
+  import('./dev-tools.js').then(({ default: initialize }) => initialize());
   import('./references.js').then(({ observeReferences }) => observeReferences(document.querySelector('main')))
     .catch(() => undefined);
   // load anything that can be postponed to the latest here

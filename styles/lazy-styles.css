@@ -1,3 +1,42 @@
+.dev-tools {
+	position: fixed;
+	z-index: 100;
+	bottom: 12px;
+	left: 12px;
+	max-width: min(340px, calc(100% - 48px));
+	max-height: 50svh;
+	overflow: auto;
+	padding: 12px;
+	border: 2px solid #2f5560;
+	border-radius: 4px;
+	background: #fff;
+	color: #1d2a2e;
+	font: 13px/1.5 monospace;
+}
+
+.dev-tools label {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.dev-tools input {
+	width: 18px;
+	height: 18px;
+}
+
+.dev-block-visible {
+	outline: 2px dashed #b4532a;
+	outline-offset: 3px;
+}
+
+.dev-block-visible::before {
+	display: block;
+	content: attr(data-dev-block);
+	color: #b4532a;
+	font: bold 12px monospace;
+}
+
 .cite {
 	display: inline;
 	margin: 0 2px;
@@ -83,6 +122,7 @@
 
 .directory-controls {
 	display: grid;
+	align-items: end;
 	grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
 	gap: 16px;
 	margin-bottom: 20px;
