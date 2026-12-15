@@ -1,0 +1,37 @@
+.quiz fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.quiz legend {
+  font: bold 24px/1.4 Georgia, serif;
+  margin-bottom: 20px;
+}
+
+.quiz label {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--agave);
+  cursor: pointer;
+}
+
+.quiz input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--agave-deep);
+}
+
+.quiz .quiz-feedback {
+  margin: 20px 0;
+  border-left: 3px solid var(--amber);
+  padding-left: 16px;
+}
+
+.quiz .quiz-feedback:empty {
+  display: none;
+}
