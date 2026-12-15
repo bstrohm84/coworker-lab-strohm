@@ -1,0 +1,15 @@
+.quote figure {
+  margin: 0;
+  padding: 8px 0 8px 24px;
+  border-left: 4px solid var(--amber);
+}
+
+.quote blockquote {
+  margin: 0;
+  font: italic 24px/1.5 Georgia, serif;
+}
+
+.quote figcaption {
+  margin-top: 16px;
+  font-size: 14px;
+}
