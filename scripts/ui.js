@@ -42,7 +42,15 @@ export function message(block, text = 'Data is temporarily unavailable.') {
 }
 
 export function onNear(block, initialize) {
-  const run = () => Promise.resolve().then(initialize).catch(() => message(block));
+  const initializeSafely = () => Promise.resolve().then(initialize).catch(() => message(block));
+  const idle = () => {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(initializeSafely, { timeout: 1500 });
+    else window.setTimeout(initializeSafely, 0);
+  };
+  const run = () => {
+    if (document.readyState === 'complete') idle();
+    else window.addEventListener('load', idle, { once: true });
+  };
   if (!('IntersectionObserver' in window)) {
     run();
     return;
