@@ -278,6 +278,11 @@ header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
     right: 0;
     left: auto;
   }
+
+  header nav .nav-sections .default-content-wrapper > ul > li:nth-last-child(-n + 2) > ul::before {
+    right: 16px;
+    left: auto;
+  }
 }
 
 /* tools */
