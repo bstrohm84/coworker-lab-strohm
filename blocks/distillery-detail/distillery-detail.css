@@ -1,0 +1,7 @@
+.distillery-detail {
+  max-width: 780px;
+}
+
+.distillery-detail .directory-detail > p {
+  overflow-wrap: anywhere;
+}
