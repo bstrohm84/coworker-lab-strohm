@@ -6,6 +6,7 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "test:browser": "node test/review.browser.mjs",
+    "test:articles": "node test/articles.browser.mjs",
     "test:crawl": "node test/crawl.browser.mjs",
     "lint:js": "eslint .",
     "lint:css": "stylelint \"blocks/**/*.css\" \"styles/*.css\"",
