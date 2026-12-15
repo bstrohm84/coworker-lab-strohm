@@ -33,7 +33,8 @@ export function buildStructuredData() {
         '@type': 'ListItem',
         position: index + 1,
         name: labels[index] || part.replace(/-/g, ' '),
-        item: new URL(`/${parts.slice(0, index + 1).join('/')}`, url).href,
+        item: new URL(index === 0 && part === 'tequila' ? '/'
+          : `/${parts.slice(0, index + 1).join('/')}`, url).href,
       })),
     });
   }

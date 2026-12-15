@@ -50,5 +50,6 @@ test('article schema comes from explicit metadata without fabricated dates', () 
   assert.equal(graph[0]['@type'], 'Article');
   assert.equal(graph[0].datePublished, undefined);
   assert.equal(graph[1].itemListElement.length, 3);
+  assert.equal(graph[1].itemListElement[0].item, 'https://example.com/');
   dom.window.close();
 });

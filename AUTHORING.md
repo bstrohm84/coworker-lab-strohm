@@ -65,6 +65,10 @@ command with `CHOKIDAR_USEPOLLING=1`. If npm's default cache is not writable, pa
 
 ## Preview And Publish
 
+The canonical homepage is `/`, not `/tequila`. Chapter and directory routes stay
+under `/tequila/`. Use `/` for home links; the crawl inventory and breadcrumb
+structured data follow that convention.
+
 DA owns content and sheets; GitHub owns scripts and styles. Preview the DA pages
 and required data sheets before reviewing code on a feature-branch preview.
 Publish content and data deliberately; merging code does not publish DA content.

@@ -5,20 +5,27 @@
 The implementation stack is review code. Main has not been merged and no DA
 content or site configuration has been changed or published by this work.
 
-The exact master-document inventory is [routes.json](routes.json): 51 paths,
+The master-document inventory is [routes.json](routes.json): 51 paths, updated
+to use the confirmed homepage `/` rather than the original `/tequila` entry,
 including 18 specific NOM pages and five navigation/footer/shared fragments.
 The local proxy uses main's preview content with the current local code.
-The full inventory crawl found 24 reachable paths and **27 HTTP 404 paths**.
-See [the machine-readable report](review/crawl.json). In particular, `/` has the
-current homepage while `/tequila` is missing, all 18 planned individual NOM
-pages are missing, and several chapters plus methodology are missing. Review
-and preview those documents before any launch; local samples do not fill them.
+The latest inventory crawl found **48 reachable paths and three HTTP 404 paths**.
+All 18 planned individual NOM pages are now reachable. The following still
+return 404 both through the local proxy and directly on main's AEM preview host:
+
+- `/tequila/traditions/palenques-and-tahona`
+- `/tequila/traditions/agave-spirits-heritage`
+- `/tequila/traditions/voices-and-sources`
+
+This does not establish that their documents are absent from DA; check document
+paths and preview status. See [the current report](review/crawl.json). `/tequila`
+is not a required homepage route and is no longer counted as a missing page.
 
 ## Evidence And Authoring Gates
 
-1. Reconcile `/` and `/tequila` with the intended canonical homepage. Update
-   authored nav/footer links only after choosing the canonical path.
-2. Load or author missing pages from the supplied master document. Convert its
+1. Use `/` as the canonical homepage and in home links. Keep the chapter paths
+  under `/tequila/`; do not require a separate `/tequila` homepage document.
+2. Verify and preview the three unavailable paths listed above. Convert the master document's
    ordinary tables/default prose into the intended interactive block contracts
    deliberately; code must not infer legal classifications from arbitrary text.
 3. Use the existing DA data sheets. Preserve confidence, coordinate precision,
@@ -37,9 +44,9 @@ and preview those documents before any launch; local samples do not fill them.
 The Distillery Detail block accepts an explicit `nom` metadata value or the
 last four-digit path segment. A per-record metadata value intentionally wins.
 
-Conservative release option: author the 18 planned pages individually, with
-approved prose around the block and the matching NOM metadata. This creates
-real previewable documents without relying on an unverified routing rule.
+All 18 planned pages are now individually reachable. Keep approved prose around
+the block and matching NOM metadata on those pages. This supports previewable
+documents without relying on an unverified routing rule.
 
 Optional complete-directory mapping proposal: after validating the current
 site-configuration schema, map `/tequila/distilleries/{four-digit-NOM}` to one
@@ -50,10 +57,11 @@ must return an intentional missing-record result, not a fabricated distillery.
 Test a planned NOM, an unplanned real NOM, an authored override and an invalid
 NOM. Do not apply a wildcard rule until those checks and site-owner approval.
 
-Until document/mapping work is complete, search selections use the existing
-`/tequila/distilleries?nom=1068` map route, but brand-table detail links may still
-point at absent individual pages. The content crawl is intentionally a launch
-gate for those links rather than a silent redirect or invented static page.
+Search selections use the existing `/tequila/distilleries?nom=1068` map route.
+The 18 planned individual NOM pages are now reachable; additional directory NOMs
+still need individual pages or the approved mapping before every possible
+brand-table detail link can be treated as available. The 51-path crawl covers
+the planned inventory, not every possible directory record.
 
 ## Current AEM Configuration
 
@@ -61,8 +69,8 @@ Use the site's configuration at tools.aem.live. AGENTS.md explicitly retires
 fstab.yaml, helix-query.yaml and paths.json; no replacement legacy config has
 been added. Configuration changes require separate review and authorization.
 
-Query-index proposal for the current configuration UI/API: include published
-canonical `/tequila` content, excluding `/data`, `/fragments`, `/drafts`, `/docs`
+Query-index proposal for the current configuration UI/API: include the published
+canonical homepage `/` and `/tequila/` content, excluding `/data`, `/fragments`, `/drafts`, `/docs`
 and test assets. Required fields are path, title, description, template, author,
 modified date, region and NOM. Confirm extraction expressions against actual
 rendered metadata with one article, one region and one NOM page before rollout.
@@ -73,7 +81,8 @@ Sitemap proposal: use the platform's current sitemap configuration for canonical
 published pages, including approved individual NOM routes; exclude fragments,
 sample paths, query-state variants and noindex pages. Validate the generated
 `/sitemap.xml`, canonical domain and published route set after content goes live.
-No sitemap advertising the 27 missing/unreviewed pages has been fabricated.
+Include `/` as the homepage, not `/tequila`. Do not advertise unavailable or
+unreviewed pages as published canonical pages.
 
 Preserve the existing nonce/Trusted Types bootstrap. Configure and verify real
 response headers, not only local meta tags: CSP, frame-ancestors/clickjacking,
@@ -110,9 +119,10 @@ policy is not a general HTML sanitizer; new blocks use DOM/text APIs instead.
   100; FCP 0.8s, LCP 2.6s, TBT 0ms, CLS 0.001, no warnings. The age notice was
   stabilized before this result. This is not a deployed-site or real-phone result;
   verify the LCP budget on representative authored pages and actual devices.
-- The homepage and both local demos pass the console/error crawl. The full
-  master inventory deliberately fails on 27 missing DA paths, not code exceptions
-  on the 24 reachable paths. Re-run after authoring and configuration changes.
+- The homepage and both local demos pass the console/error crawl. The latest
+  51-path inventory crawl passes 48 paths without console/page errors and fails
+  on three preview 404s listed above. All 18 planned NOM pages are reachable.
+  Re-run after the remaining pages are previewed or paths corrected.
 - Non-breaking npm audit fixes removed all high/critical findings. Six moderate
   development-only ESLint/glob-chain advisories remain; do not force an ESLint
   major upgrade without migrating Airbnb configuration and rerunning CI.
