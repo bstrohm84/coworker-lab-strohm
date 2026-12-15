@@ -1,0 +1,27 @@
+.key-facts dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 24px;
+}
+
+.key-facts dt,
+.key-facts dd {
+  margin: 0;
+}
+
+.key-facts .key-facts-value,
+.key-facts .key-facts-label {
+  display: block;
+}
+
+.key-facts .key-facts-value {
+  min-height: 1.4em;
+  font: bold 40px Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--agave-deep);
+}
+
+.key-facts .key-facts-label {
+  margin-top: 8px;
+  font-size: 15px;
+}
