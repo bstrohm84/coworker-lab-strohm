@@ -3,6 +3,7 @@ module.exports = {
   extends: 'airbnb-base',
   env: {
     browser: true,
+    es2021: true,
   },
   parser: '@babel/eslint-parser',
   parserOptions: {
@@ -13,6 +14,10 @@ module.exports = {
   overrides: [{
     files: ['test/**/*.mjs'],
     env: { node: true, es2021: true },
+    rules: { 'no-console': 'off', 'no-script-url': 'off' },
+  }, {
+    files: ['scripts/data.js'],
+    rules: { 'no-await-in-loop': 'off' },
   }],
   rules: {
     'import/extensions': ['error', { js: 'always' }], // require js file extensions in imports

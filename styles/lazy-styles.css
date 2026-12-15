@@ -1,1 +1,82 @@
-/* add global styles that can be loaded post LCP here */
+.cite {
+	display: inline;
+	margin: 0 2px;
+	padding: 1px 3px;
+	border: 0;
+	border-radius: 2px;
+	background: transparent;
+	color: var(--agave-deep);
+	font: inherit;
+	font-size: 0.8em;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.citation-dialog {
+	width: min(36rem, calc(100% - 48px));
+	max-height: 80svh;
+	padding: 24px;
+	border: 1px solid var(--ink-soft);
+	border-radius: 8px;
+	background: var(--paper);
+	color: var(--ink);
+	overflow: auto;
+}
+
+.citation-dialog::backdrop {
+	background: rgb(0 0 0 / 45%);
+}
+
+.glossary-term {
+	position: relative;
+}
+
+.glossary-tooltip {
+	display: none;
+	position: absolute;
+	z-index: 30;
+	bottom: 1.8em;
+	left: 0;
+	width: min(260px, 70vw);
+	padding: 12px;
+	border: 1px solid var(--agave-deep);
+	border-radius: 4px;
+	background: var(--paper);
+	color: var(--ink);
+	font-size: 14px;
+	line-height: 1.5;
+	box-shadow: 0 4px 16px rgb(0 0 0 / 16%);
+}
+
+.glossary-term:not([data-dismissed]):hover .glossary-tooltip,
+.glossary-term:not([data-dismissed]):focus-within .glossary-tooltip {
+	display: block;
+}
+
+.editor-tabs [role='tablist'] {
+	display: flex;
+	gap: 8px;
+	overflow-x: auto;
+	padding: 4px;
+}
+
+.editor-tabs [role='tab'] {
+	flex: 0 0 auto;
+	margin: 0;
+	padding: 8px 12px;
+	border: 1px solid var(--agave-deep);
+	border-radius: 4px;
+	background: transparent;
+	color: var(--ink);
+	white-space: normal;
+}
+
+.editor-tabs [role='tab'][aria-selected='true'] {
+	background: var(--agave-deep);
+	color: white;
+}
+
+.editor-tabs [role='tabpanel'] {
+	min-height: 160px;
+	padding: 16px 4px;
+}
