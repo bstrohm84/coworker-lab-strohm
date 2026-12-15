@@ -1,0 +1,33 @@
+.brand-index {
+  min-height: 240px;
+}
+
+.brand-index .brand-index-scroll {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.brand-index table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.brand-index caption {
+  text-align: left;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.brand-index th,
+.brand-index td {
+  min-width: 140px;
+  padding: 12px;
+  border-bottom: 1px solid var(--agave);
+  text-align: left;
+  vertical-align: top;
+}
+
+.brand-index td p {
+  font-size: 13px;
+}
