@@ -1,0 +1,10 @@
+.type-card meter {
+  width: 100%;
+  height: 20px;
+  accent-color: var(--amber);
+}
+
+.type-card .type-card-subtitle {
+  font-style: italic;
+  color: var(--ink-soft);
+}
