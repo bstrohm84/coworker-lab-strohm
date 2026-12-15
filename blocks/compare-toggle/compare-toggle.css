@@ -1,0 +1,20 @@
+.compare-toggle [role='group'] {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.compare-toggle button[aria-pressed='false'] {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--agave-deep);
+}
+
+.compare-toggle dt {
+  font-weight: bold;
+  margin-top: 16px;
+}
+
+.compare-toggle dd {
+  margin: 4px 0 0;
+}
