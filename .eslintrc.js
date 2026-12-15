@@ -10,6 +10,10 @@ module.exports = {
     sourceType: 'module',
     requireConfigFile: false,
   },
+  overrides: [{
+    files: ['test/**/*.mjs'],
+    env: { node: true, es2021: true },
+  }],
   rules: {
     'import/extensions': ['error', { js: 'always' }], // require js file extensions in imports
     'linebreak-style': ['error', 'unix'], // enforce unix linebreaks
