@@ -199,6 +199,8 @@ async function loadLazy(doc) {
  */
 function loadDelayed() {
   import('./consent-check.js');
+  import('./references.js').then(({ observeReferences }) => observeReferences(document.querySelector('main')))
+    .catch(() => undefined);
   // load anything that can be postponed to the latest here
 }
 
