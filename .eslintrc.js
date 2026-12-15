@@ -20,7 +20,7 @@ module.exports = {
     rules: { 'no-await-in-loop': 'off' },
   }],
   rules: {
-    'import/extensions': ['error', { js: 'always' }], // require js file extensions in imports
+    'import/extensions': ['error', { js: 'always', mjs: 'always' }], // require explicit module extensions
     'linebreak-style': ['error', 'unix'], // enforce unix linebreaks
     'no-param-reassign': [2, { props: false }], // allow modifying properties of param
   },

@@ -80,3 +80,56 @@
 	min-height: 160px;
 	padding: 16px 4px;
 }
+
+.directory-controls {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+	gap: 16px;
+	margin-bottom: 20px;
+}
+
+.directory-controls label {
+	display: block;
+	margin-bottom: 4px;
+	font-size: 13px;
+	font-weight: bold;
+}
+
+.directory-controls input,
+.directory-controls select {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 44px;
+	padding: 8px;
+	border: 1px solid var(--agave-deep);
+	border-radius: 3px;
+	background: var(--paper);
+	color: var(--ink);
+	font: inherit;
+	font-size: 15px;
+}
+
+.directory-controls button {
+	align-self: end;
+	margin: 0;
+}
+
+.directory-detail dl {
+	display: grid;
+	grid-template-columns: minmax(100px, 1fr) minmax(0, 2fr);
+	gap: 8px 16px;
+	font-size: 14px;
+}
+
+.directory-detail dt {
+	font-weight: bold;
+}
+
+.directory-detail dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.directory-detail ul {
+	padding-left: 20px;
+}
