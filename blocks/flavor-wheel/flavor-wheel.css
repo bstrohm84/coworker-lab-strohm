@@ -1,0 +1,32 @@
+.flavor-wheel svg {
+  display: block;
+  width: min(320px, 100%);
+  aspect-ratio: 1;
+  margin: 0 auto 24px;
+}
+
+.flavor-wheel .flavor-wheel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.flavor-wheel button[aria-pressed='false'] {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--agave-deep);
+}
+
+.flavor-wheel table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.flavor-wheel th,
+.flavor-wheel td {
+  padding: 8px;
+  border-bottom: 1px solid var(--agave);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
