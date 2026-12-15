@@ -1,0 +1,30 @@
+.source-list label {
+  display: block;
+  font-weight: bold;
+}
+
+.source-list input {
+  width: min(400px, 100%);
+}
+
+.source-list ol {
+  list-style: none;
+  padding: 0;
+}
+
+.source-list li {
+  padding: 20px 8px;
+  border-bottom: 1px solid var(--agave);
+  overflow-wrap: anywhere;
+  scroll-margin-top: 100px;
+}
+
+.source-list li:target {
+  background: rgb(224 160 48 / 18%);
+  outline: 2px solid var(--amber);
+}
+
+.source-list .source-list-date {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
