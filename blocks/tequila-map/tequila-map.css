@@ -1,0 +1,89 @@
+.tequila-map .tequila-map-canvas {
+  width: 100%;
+  height: 420px;
+  position: relative;
+  z-index: 0;
+  margin: 16px 0;
+  border: 1px solid var(--agave);
+  background: rgb(169 195 200 / 25%);
+}
+
+.tequila-map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tequila-map .tequila-map-municipality {
+  fill: var(--soil);
+  opacity: 0.5;
+}
+
+.tequila-map .tequila-map-location {
+  fill: var(--agave-deep);
+  stroke: var(--paper);
+  stroke-width: 2px;
+  cursor: pointer;
+}
+
+.tequila-map .tequila-map-pin {
+  box-sizing: border-box;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--agave-deep);
+  box-shadow: 0 1px 5px rgb(0 0 0 / 45%);
+}
+
+.tequila-map .tequila-map-cluster {
+  display: grid;
+  place-items: center;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--agave-deep);
+  color: white;
+  font: bold 14px/1 sans-serif;
+}
+
+.tequila-map .tequila-map-list {
+  list-style: none;
+  padding: 0;
+  max-height: 480px;
+  overflow: auto;
+}
+
+.tequila-map .tequila-map-list li {
+  display: grid;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--agave);
+}
+
+.tequila-map .tequila-map-list button {
+  margin: 0 0 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--agave-deep);
+  text-align: left;
+  text-decoration: underline;
+  white-space: normal;
+  font-size: 16px;
+}
+
+.tequila-map .tequila-map-list span,
+.tequila-map .tequila-map-caveat {
+  font-size: 13px;
+}
+
+.tequila-map .tequila-map-mode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.tequila-map .tequila-map-mode input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--agave-deep);
+}
